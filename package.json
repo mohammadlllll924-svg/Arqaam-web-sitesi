@@ -1,0 +1,12 @@
+{
+  "name": "arqaam-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "واجهة عربية تجريبية لمحاكاة كتالوج أرقام افتراضية دون إرسال رسائل أو استقبال رموز تحقق.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

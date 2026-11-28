@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="واجهة تجريبية عربية لاستعراض كتالوج أرقام افتراضية بشكل توضيحي فقط.">
+  <title>أرقام — مساحة الأرقام الرقمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="demo-strip"><span class="pulse"></span> نسخة تجريبية — لا يتم توفير أرقام أو رسائل حقيقية</div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="أرقام، الصفحة الرئيسية"><span class="brand-icon">أ</span><span>أرقام<span class="brand-dot">.</span></span></a>
+    <nav aria-label="التنقل الرئيسي"><a href="#catalog">الكتالوج</a><a href="#how">كيف تعمل</a><a href="#about">عن التجربة</a></nav>
+    <a class="nav-cta" href="#catalog">استكشف الخدمات <span>↙</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="spark">✳</span> مساحة رقمية، بتجربة أبسط</div>
+        <h1>كل شيء يبدأ<br>بـ <span class="gradient-text">اتصال.</span></h1>
+        <p class="hero-lead">استكشف واجهة تجريبية لكتالوج أرقام افتراضية. تصفّح الخدمات وشاهد كيف يمكن أن تبدو تجربة الاستخدام — دون أرقام حقيقية أو رسائل SMS.</p>
+        <div class="hero-actions"><a class="button primary" href="#catalog">استكشف الكتالوج <span>←</span></a><a class="text-link" href="#how">كيف تعمل التجربة؟ <span>↙</span></a></div>
+        <div class="proof-row"><div class="avatar-stack"><i>أ</i><i>ر</i><i>ق</i></div><span>واجهة عربية بالكامل</span><b>·</b><span>محاكاة آمنة</span></div>
+      </div>
+      <div class="hero-art" aria-label="رسم توضيحي لهاتف يعرض تجربة تجريبية">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="glow"></div>
+        <div class="float-chip chip-top"><span class="chip-symbol">✳</span><span><b>تجربة توضيحية</b><small>بدون اتصال خارجي</small></span></div>
+        <div class="phone"><div class="phone-notch"></div><div class="phone-inner"><div class="phone-head"><span>مساحة أرقامك</span><span class="menu-dots">•••</span></div><div class="phone-greeting">مرحبًا بك 👋<small>هذه واجهة تجريبية</small></div><div class="phone-balance"><small>الرصيد التجريبي</small><strong>٠٫٠٠ <em>USD</em></strong><span>لا توجد عمليات دفع</span></div><div class="phone-label">خدمات شائعة</div><div class="phone-service"><span class="mini-icon purple">✉</span><span>رسائل تجريبية<small>عرض توضيحي فقط</small></span><b>›</b></div><div class="phone-service"><span class="mini-icon green">◇</span><span>أرقام افتراضية<small>غير متاحة فعليًا</small></span><b>›</b></div><div class="phone-bottom"><span>⌂<small>الرئيسية</small></span><span>▦<small>الخدمات</small></span><span>◉<small>حسابي</small></span></div></div></div>
+        <div class="float-chip chip-bottom"><span class="shield">✓</span><span><b>خصوصيتك أولًا</b><small>لا نجمع بيانات حساسة</small></span></div>
+        <span class="decor-star star-a">✳</span><span class="decor-star star-b">✦</span>
+      </div>
+      <a class="scroll-hint" href="#catalog"><span></span> مرّر لاكتشاف المزيد</a>
+    </section>
+
+    <section class="stats wrap" aria-label="مميزات العرض"><div><strong>١٠٠٪</strong><span>واجهة تجريبية</span></div><div><strong>٠</strong><span>رسائل حقيقية</span></div><div><strong>٢٤/٧</strong><span>تصفّح الواجهة</span></div><div class="stats-note"><span class="live-dot"></span> العرض يعمل الآن</div></section>
+
+    <section class="catalog-section" id="catalog"><div class="wrap">
+      <div class="section-heading"><div><div class="eyebrow">كتالوج تجريبي</div><h2>اختر ما <span class="gradient-text">يناسبك.</span></h2><p>الخدمات أدناه للعرض فقط. لا يتم حجز أرقام أو استقبال رموز تحقق.</p></div><div class="catalog-controls"><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="ابحث عن خدمة..." aria-label="ابحث عن خدمة"></label><select id="country-filter" aria-label="تصفية حسب المنطقة"><option value="all">كل المناطق</option><option value="global">عالمي</option><option value="europe">أوروبا</option><option value="asia">آسيا</option></select></div></div>
+      <div class="filter-row" role="group" aria-label="فئات الخدمات"><button class="filter active" data-category="all">الكل <span>٦</span></button><button class="filter" data-category="social">اجتماعي</button><button class="filter" data-category="work">أعمال</button><button class="filter" data-category="tools">أدوات</button><div class="demo-label">✳ بيانات توضيحية</div></div>
+      <div class="service-grid" id="service-grid">
+        <article class="service-card" data-name="تواصل اجتماعي" data-category="social" data-region="global"><div class="card-top"><span class="service-icon violet">✳</span><span class="demo-badge">تجريبي</span></div><h3>تواصل اجتماعي</h3><p>واجهة عرض لخدمة اجتماعية افتراضية</p><div class="card-meta"><span>◉ عالمي</span><span>محاكاة فقط</span></div><div class="card-bottom"><span class="price">$0.00 <small>/ عرض</small></span><button class="demo-button" data-service="تواصل اجتماعي">عرض التفاصيل <span>←</span></button></div></article>
+        <article class="service-card" data-name="مراسلات" data-category="social" data-region="europe"><div class="card-top"><span class="service-icon blue">✉</span><span class="demo-badge">تجريبي</span></div><h3>مراسلات</h3><p>تجربة تصفح لخدمة مراسلات توضيحية</p><div class="card-meta"><span>◉ أوروبا</span><span>محاكاة فقط</span></div><div class="card-bottom"><span class="price">$0.00 <small>/ عرض</small></span><button class="demo-button" data-service="مراسلات">عرض التفاصيل <span>←</span></button></div></article>
+        <article class="service-card" data-name="مساحة عمل" data-category="work" data-region="global"><div class="card-top"><span class="service-icon orange">▧</span><span class="demo-badge">تجريبي</span></div><h3>مساحة عمل</h3><p>بطاقة توضيحية لخدمة أعمال افتراضية</p><div class="card-meta"><span>◉ عالمي</span><span>محاكاة فقط</span></div><div class="card-bottom"><span class="price">$0.00 <small>/ عرض</small></span><button class="demo-button" data-service="مساحة عمل">عرض التفاصيل <span>←</span></button></div></article>
+        <article class="service-card" data-name="أدوات رقمية" data-category="tools" data-region="asia"><div class="card-top"><span class="service-icon green">⌘</span><span class="demo-badge">تجريبي</span></div><h3>أدوات رقمية</h3><p>استكشف تصميم واجهة الأدوات الرقمية</p><div class="card-meta"><span>◉ آسيا</span><span>محاكاة فقط</span></div><div class="card-bottom"><span class="price">$0.00 <small>/ عرض</small></span><button class="demo-button" data-service="أدوات رقمية">عرض التفاصيل <span>←</span></button></div></article>
+        <article class="service-card" data-name="منصة مجتمعية" data-category="social" data-region="europe"><div class="card-top"><span class="service-icon pink">♡</span><span class="demo-badge">تجريبي</span></div><h3>منصة مجتمعية</h3><p>عرض تجريبي لتجربة مجتمعية حديثة</p><div class="card-meta"><span>◉ أوروبا</span><span>محاكاة فقط</span></div><div class="card-bottom"><span class="price">$0.00 <small>/ عرض</small></span><button class="demo-button" data-service="منصة مجتمعية">عرض التفاصيل <span>←</span></button></div></article>
+        <article class="service-card" data-name="خدمات متنوعة" data-category="work" data-region="asia"><div class="card-top"><span class="service-icon yellow">◇</span><span class="demo-badge">تجريبي</span></div><h3>خدمات متنوعة</h3><p>عنصر إضافي ضمن الكتالوج التوضيحي</p><div class="card-meta"><span>◉ آسيا</span><span>محاكاة فقط</span></div><div class="card-bottom"><span class="price">$0.00 <small>/ عرض</small></span><button class="demo-button" data-service="خدمات متنوعة">عرض التفاصيل <span>←</span></button></div></article>
+      </div>
+      <div id="empty-state" class="empty-state" hidden>لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</div>
+    </div></section>
+
+    <section class="how-section wrap" id="how"><div class="how-copy"><div class="eyebrow">بكل وضوح</div><h2>تجربة بسيطة.<br><span class="gradient-text">بدون مفاجآت.</span></h2><p>صممنا هذه الصفحة لتوضيح شكل المنتج فقط. كل ما تراه بيانات وهمية داخل المتصفح، ولا يتم إرسال أي طلب لخدمة خارجية.</p><a class="text-link" href="#about">اعرف المزيد عن هذه النسخة <span>↙</span></a></div><div class="steps"><article><span class="step-number">01</span><div><h3>تصفّح الكتالوج</h3><p>استخدم البحث والتصفية لاستكشاف البطاقات التوضيحية.</p></div><span class="step-icon">⌕</span></article><article><span class="step-number">02</span><div><h3>شاهد تفاصيل العرض</h3><p>الأزرار تعرض تنبيهًا بأن الخدمة غير متصلة فعليًا.</p></div><span class="step-icon">▤</span></article><article><span class="step-number">03</span><div><h3>اطّلع على حدود التجربة</h3><p>لا أرقام حقيقية، لا رسائل، لا مدفوعات ولا بيانات حساسة.</p></div><span class="step-icon">✓</span></article></div></section>
+
+    <section class="notice wrap" id="about"><div class="notice-icon">i</div><div><h3>ملاحظة مهمة حول النسخة التجريبية</h3><p>هذه واجهة توضيحية فقط. لا تستخدمها للتحقق من الحسابات أو استقبال رسائل SMS. لا تُدخل أرقامك الشخصية أو كلمات مرورك أو رموز التحقق؛ الموقع لا يحتاج إليها ولا يطلبها.</p></div><span class="notice-mark">✳</span></section>
+  </main>
+
+  <footer class="footer wrap"><a class="brand" href="#home"><span class="brand-icon">أ</span><span>أرقام<span class="brand-dot">.</span></span></a><span>واجهة تجريبية مستقلة — لا توفر أرقامًا أو خدمة SMS.</span><a href="#home">العودة للأعلى ↑</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
