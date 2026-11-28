@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"الرئيسية"},{"path":"/dashboard","title":"لوحة التحكم"},{"path":"/admin","title":"لوحة الإدارة"},{"path":"/payment/success","title":"نجاح الدفع"},{"path":"/payment/failure","title":"فشل الدفع"}]}
