@@ -81,17 +81,31 @@ https://YOUR-RENDER-SERVICE.onrender.com/api/payments/shopier/callback
 ```bash
 git init
 git add .
-git commit -m "feat: initial SMS wallet platform"
+git commit -m "feat: deploy Arqaam SMS wallet platform"
 git branch -M main
-git remote add origin https://github.com/YOUR_ORG/YOUR_REPO.git
+git remote add origin https://github.com/mohammadlllll924-svg/Arqaam-web-sitesi.git
 git push -u origin main
 ```
 
-يجب أن يحتوي المستودع على `package.json` و`pnpm-lock.yaml` و`Dockerfile` و`.env.example`، وألا يحتوي على `.env` أو مفاتيح API.
+يجب أن يحتوي المستودع على `package.json` و`pnpm-lock.yaml` و`Dockerfile` و`render.yaml` و`.env.example`، وألا يحتوي على `.env` أو مفاتيح API.
 
 ## النشر على Render
 
-### الخيار الموصى به: Docker Web Service
+### الخيار الموصى به: Render Blueprint
+
+ملف [`render.yaml`](./render.yaml) ينشئ خدمة Docker باسم `arqaam-web-sitesi` وقاعدة PostgreSQL باسم `arqaam-web-sitesi-db`. من لوحة Render اختر **New → Blueprint**، ثم اختر مستودع GitHub، وسيقرأ Render هذا الملف تلقائياً.
+
+سيطلب Render القيم التي تحمل `sync: false`. أدخلها من لوحة Render فقط، ولا تضعها في GitHub. ابدأ بالقيم التالية:
+
+- `ADMIN_EMAIL` و`ADMIN_PASSWORD`
+- `APP_URL=https://arqaam-web-sitesi.onrender.com`
+- `SHOPIER_CALLBACK_URL=https://arqaam-web-sitesi.onrender.com/api/payments/shopier/callback`
+- مفاتيح Shopier عند تفعيل الدفع الحقيقي
+- `FIVESIM_API_KEY` عند تفعيل مزود 5SIM
+
+يبقى `ACTIVE_SMS_PROVIDER=mock` أثناء اختبار الموقع. بعد نجاح قاعدة البيانات والدفع، غيّره إلى `5sim` فقط مع وجود مفتاح 5SIM صالح.
+
+### الإعداد اليدوي: Docker Web Service
 
 أنشئ PostgreSQL من Render، ثم أنشئ Web Service من مستودع GitHub واختر Docker. Render سيستخدم `Dockerfile`، ثم أضف المتغيرات من `.env.example` كـ Secret Environment Variables. اربط `DATABASE_URL` بقاعدة PostgreSQL، واضبط `NODE_ENV=production` و`DEMO_MODE=false`.
 
@@ -108,7 +122,7 @@ Health Check Path:
 - **Health Check Path:** `/_app/health`
 - **Environment:** Node 22، و`PORT` يترك لـ Render.
 
-بعد أول نشر، نفّذ migration مرة واحدة عبر Shell أو Job:
+يهيئ التطبيق الجداول تلقائياً عند الإقلاع. ويمكن تنفيذ migration يدوياً عند الحاجة عبر Shell أو Job:
 
 ```bash
 pnpm db:migrate

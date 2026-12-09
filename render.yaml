@@ -1,8 +1,9 @@
 services:
   - type: web
-    name: otpmarket
+    name: arqaam-web-sitesi
     runtime: docker
     plan: free
+    region: oregon
     healthCheckPath: /_app/health
     envVars:
       - key: NODE_ENV
@@ -11,7 +12,7 @@ services:
         value: "false"
       - key: DATABASE_URL
         fromDatabase:
-          name: otpmarket-db
+          name: arqaam-web-sitesi-db
           property: connectionString
       - key: JWT_SECRET
         generateValue: true
@@ -39,7 +40,7 @@ services:
         sync: false
 
 databases:
-  - name: otpmarket-db
+  - name: arqaam-web-sitesi-db
     plan: free
-    databaseName: otpmarket
-    user: otpmarket
+    databaseName: arqaam
+    user: arqaam
