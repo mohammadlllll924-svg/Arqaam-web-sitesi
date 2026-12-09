@@ -130,6 +130,12 @@ pnpm db:migrate
 
 ثم اختبر `https://YOUR-SERVICE.onrender.com/_app/health` قبل تفعيل مزود حقيقي.
 
+### تشخيص فشل اتصال PostgreSQL
+
+إذا ظهر في سجلات Render خطأ مثل `ENOTFOUND`، فالمشكلة في قيمة `DATABASE_URL` أو في قاعدة البيانات المرتبطة، وليست في Docker. افتح قاعدة PostgreSQL في Render وانسخ **Internal Database URL** كاملاً إلى متغير `DATABASE_URL` في نفس خدمة الويب. لا تستخدم عنواناً مختصراً أو عنواناً منتهيًا باسم مضيف غير موجود، ولا تضع الرابط في GitHub.
+
+بعد حفظ المتغير، نفّذ **Deploy latest commit**. يجب أن يظهر في السجل `otpmarket listening` ثم ينجح المسار `/_app/health`. في Blueprint جديد، اترك `DATABASE_URL` المرتبط بـ `fromDatabase` كما هو؛ في خدمة موجودة، حدّث المتغير يدوياً من صفحة Environment.
+
 ## مسارات API المهمة
 
 `GET /api/catalog` للكتالوج، `POST /api/auth/register` و`POST /api/auth/login` للمصادقة، `POST /api/orders` للحجز، `GET /api/orders/:id` للمتابعة، `POST /api/orders/:id/cancel` للإلغاء والاسترداد، `POST /api/payments/top-up` لإنشاء شحن، و`POST /api/payments/shopier/callback` لاستقبال Shopier. لوحة الأدمن تحت `/api/admin/*` وتتطلب دور `admin`.

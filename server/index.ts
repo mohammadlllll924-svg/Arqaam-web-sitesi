@@ -12,6 +12,16 @@ import { bootstrapAdmin } from './store.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
+function databaseTarget() {
+  if (!config.databaseUrl) return 'غير مضبوط';
+  try {
+    const url = new URL(config.databaseUrl);
+    return `${url.protocol}//${url.hostname}:${url.port || '5432'}/${url.pathname.replace(/^\//, '')}`;
+  } catch {
+    return 'صيغة DATABASE_URL غير صالحة';
+  }
+}
+
 async function start() {
   await initSchema();
   await bootstrapAdmin();
@@ -46,5 +56,7 @@ async function start() {
 
 start().catch((error) => {
   console.error('Startup failed', error);
+  if (config.databaseUrl) console.error(`PostgreSQL target: ${databaseTarget()}. تحقق من أن DATABASE_URL هو Internal Database URL لقاعدة Render المرتبطة بالخدمة.`);
+  else console.error('DATABASE_URL غير مضبوط. سيعمل التطبيق بذاكرة Mock محلية فقط، وليس للإنتاج.');
   process.exit(1);
 });
