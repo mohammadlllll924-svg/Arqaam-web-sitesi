@@ -10,7 +10,9 @@ import { registerRoutes } from './routes.js';
 import { bootstrapAdmin } from './store.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.resolve(__dirname, '..');
+const rootDir = path.basename(path.dirname(__dirname)) === 'dist'
+  ? path.resolve(__dirname, '../..')
+  : path.resolve(__dirname, '..');
 
 function databaseTarget() {
   if (!config.databaseUrl) return 'غير مضبوط';
